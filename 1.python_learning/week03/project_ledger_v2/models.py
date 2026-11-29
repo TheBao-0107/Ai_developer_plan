@@ -13,8 +13,11 @@ class Record:
 class Ledger:
     """账单类"""
 
-    def __init__(self, ledger_list=[]):
-        self.ledger_list = ledger_list
+    def __init__(self, ledger_list=None):
+        if ledger_list:
+            self.ledger_list = ledger_list[:]
+        else:
+            self.ledger_list = []
 
     def add(self, record):
         """新增一笔开销记录"""
