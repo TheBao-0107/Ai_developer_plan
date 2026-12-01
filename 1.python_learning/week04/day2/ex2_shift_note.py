@@ -3,6 +3,6 @@
 from pathlib import Path
 
 try:
-    print(Path("shift_note.txt").read_text(encoding="utf-8").strip())
+    print(Path("shift_note.txt").read_text(encoding="utf-8").rstrip())
 except FileNotFoundError:
     print("当前目录没有值班便签")
