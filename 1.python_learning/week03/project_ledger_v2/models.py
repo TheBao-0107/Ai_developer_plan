@@ -3,7 +3,7 @@
 class Record:
     """开销记录类"""
 
-    def __init__(self, amount, category, note, date):
+    def __init__(self, amount, category, note=None, date=None):
         self.amount = amount
         self.category = category
         self.note = note
