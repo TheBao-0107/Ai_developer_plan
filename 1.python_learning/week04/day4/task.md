@@ -90,7 +90,7 @@ def test_umbrella_days():
 **我的答案：**
 
 1. 失败，断言实际比较的是5和3，desk_copy = loans这段代码会使得desk_copy和loans指向同一个数据，那么desk_copy改变时，loans这个变量和第六行的json.load当时的结果对应的变量就会改变，但不会改变loans.json这个文件的内容。
-2. 此时文件里雨伞的借期还是三天，json.load接受文件中的json字符串，返回一个每个元素都是个字典的列表
+2. 此时文件里雨伞的借期还是三天，json.load接受的是文件对象，函数从中读取 JSON 文本，返回一个每个元素都是个字典的列表
 
 ### 挑战（可选）· 两本空账会串账吗？ → `test_ex4_separate_ledgers.py`
 

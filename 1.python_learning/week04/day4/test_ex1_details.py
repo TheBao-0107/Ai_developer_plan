@@ -3,7 +3,7 @@
 import sys
 
 sys.path.append(".")
-from week03.project_ledger_v2.models import Ledger
+from week03.project_ledger_v2.models import Ledger, Record
 
 
 def test_ledger_empty_list_all():
@@ -13,5 +13,6 @@ def test_ledger_empty_list_all():
 
 def test_ledger_add_list_all():
     ledger_test = Ledger()
-    ledger_test.add(8)
-    assert 8 in ledger_test.list_all()
+    ledger_test.add(Record(8, "交通", "地铁"))
+    ledger_test.add(Record(8, "交通", "地铁"))
+    assert 8 == ledger_test.list_all()[0].amount and len(ledger_test.list_all()) == 1
