@@ -14,4 +14,4 @@ def test_ledger_empty_list_all():
 def test_ledger_add_list_all():
     ledger_test = Ledger()
     ledger_test.add(Record(8, "交通", "地铁"))
-    assert 8 == ledger_test.list_all()[0].amount and len(ledger_test.list_all()) == 1
+    assert ledger_test.summary_by_category() == {"交通": 8}

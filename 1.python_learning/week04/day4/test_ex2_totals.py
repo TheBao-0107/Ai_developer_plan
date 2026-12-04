@@ -18,12 +18,8 @@ class TestClass:
 
     def test_pay_5_bus(self, base_ledger):
         base_ledger.add(Record(5, "交通"))
-        assert base_ledger.summary_by_category()["交通"] == 13
-        assert len(base_ledger.summary_by_category().keys()) == 1
         assert base_ledger.summary_by_category() == {"交通": 13}
 
     def test_pay_12_lunch(self, base_ledger):
         base_ledger.add(Record(12, "餐饮"))
-        assert base_ledger.summary_by_category()["交通"] == 8
-        assert base_ledger.summary_by_category()["餐饮"] == 12
         assert base_ledger.summary_by_category() == {"交通": 8, "餐饮": 12}

@@ -9,8 +9,7 @@ Path("restock.json").write_text(
 )
 
 count = 0
-restock_list = json.loads(Path("restock.json").read_text(encoding="utf-8"))
-for restock in restock_list:
-    count += restock["count"]
+for save in save_list:
+    count += save["count"]
 
-print(f"已保存 {len(restock_list)} 种物品，共 {count} 件")
+print(f"已保存 {len(save_list)} 种物品，共 {count} 件")
