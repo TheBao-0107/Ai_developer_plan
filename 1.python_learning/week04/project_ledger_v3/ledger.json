@@ -1,0 +1,20 @@
+[
+    {
+        "date": "2025",
+        "category": "交通",
+        "amount": 8,
+        "note": "早班地铁"
+    },
+    {
+        "date": "26",
+        "category": "交通",
+        "amount": 8,
+        "note": "晚班地铁"
+    },
+    {
+        "date": "2026-12-05",
+        "category": "canyin",
+        "amount": 12,
+        "note": "午饭"
+    }
+]
