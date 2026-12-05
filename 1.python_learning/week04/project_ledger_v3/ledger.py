@@ -35,6 +35,9 @@ class Choose:
         except ValueError:
             print("输入异常，请重新输入")
             return True
+        except IndexError:
+            print("输入的编号错误，请重新输入")
+            return True
 
     def add_record():
         try:

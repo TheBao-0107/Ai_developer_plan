@@ -32,7 +32,9 @@ class Ledger:
             )
             - 1
         )
-        del self.list_all()[del_index]
+        if del_index < 0:
+            del_index = len(choose_delete_list) + 1
+        self.list_all().remove(choose_delete_list[del_index])
         return True
 
     def list_all(self):
