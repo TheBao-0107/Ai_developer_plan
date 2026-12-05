@@ -17,16 +17,24 @@ class Choose:
         # 首次打开程序就删账
         if not path.exists():
             print("您当前本地还没有账单可供删除！")
+            return False
         # 非首次删账
         else:
             ledger = Ledger(json.loads(path.read_text(encoding="utf-8")))
-        note = input("请输入备注的编号\n")
-        ledger.delete_record(note)
-        Path("ledger.json").write_text(
-            json.dumps(ledger.list_all(), ensure_ascii=False), encoding="utf-8"
-        )
-        print(f"已删除：{note}")
-        return True
+        try:
+            note = input("请输入您要删除的这笔帐的备注\n")
+            if not ledger.delete_record(note):
+                print("找不到这笔账")
+                return False
+            else:
+                print(f"已删除：{note}")
+                Path("ledger.json").write_text(
+                    json.dumps(ledger.list_all(), ensure_ascii=False), encoding="utf-8"
+                )
+                return True
+        except ValueError:
+            print("输入异常，请重新输入")
+            return True
 
     def add_record():
         try:
@@ -52,8 +60,12 @@ class Choose:
                 json.dumps(ledger.list_all(), ensure_ascii=False), encoding="utf-8"
             )
             return True
+        except json.decoder.JSONDecodeError:
+            print("您的ledger.json文件格式异常，请检查后重试")
+            return True
         except ValueError:
             print("输入异常，请重新输入")
+            return True
 
     def view_all_record():
         """查看全部明细"""
