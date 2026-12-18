@@ -14,9 +14,14 @@ class Record:
 
 
 old_entries = [
-    Record("办公", "2026-11-30", 8, "打印"),
-    Record("办公", "2026-12-01", 5, "打印"),
+    {"date": "2026-11-30", "category": "办公", "amount": 8, "note": "打印"},
+    {"date": "2026-12-01", "category": "办公", "amount": 5, "note": "打印"},
 ]
 
-for entry in old_entries:
+entries = [
+    Record(entry["category"], entry["date"], entry["amount"], entry["note"])
+    for entry in old_entries
+]
+
+for entry in entries:
     print(f"{entry.date} | {entry.category} | {entry.amount} 元 | {entry.note}")
