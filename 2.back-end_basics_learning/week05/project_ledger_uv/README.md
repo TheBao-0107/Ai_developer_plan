@@ -7,4 +7,6 @@
 ### 拓展和优化
 如果您是开发者，您可以关注models.py文件，来为账本类型拓展新的方法或优化现有的方法。
 ## 运行
-在任意目录中，使用python命令去执行和本文件相同目录中的ledger.py程序即可开始运行程序，需注意账单会保存于您执行程序时所在的目录中。
+从仓库的根目录进入到project_ledger_uv目录下后：
+1：使用uv run python ledger.py去启动程序，你会读写project_ledger_uv下的ledger.json文件
+2：使用uv run pytest -q test_ledger.py命令去测试程序，你会读写project_ledger_uv下的test_data.json文件

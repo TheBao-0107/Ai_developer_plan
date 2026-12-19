@@ -101,7 +101,17 @@ class Choose:
         else:
             try:
                 date = input("请输入您要查看的年月：\n")
-                ledger = Ledger(json.loads(Path(path).read_text(encoding="utf-8")))
+                ledger = Ledger(
+                    [
+                        Record(
+                            record["date"],
+                            record["category"],
+                            record["note"],
+                            record["amount"],
+                        )
+                        for record in json.loads(path.read_text(encoding="utf-8"))
+                    ]
+                )
                 print(f"{date} 合计 {ledger.view_summary(date)} 元")
             except json.decoder.JSONDecodeError:
                 print("您的ledger.json文件格式异常，请检查后重试")
@@ -116,11 +126,33 @@ class Choose:
                 print("欢迎您首次使用记账本，当前没有可供删除的账单哦")
             # 非首次删账
             else:
-                ledger = Ledger(json.loads(path.read_text(encoding="utf-8")))
+                ledger = Ledger(
+                    [
+                        Record(
+                            record["date"],
+                            record["category"],
+                            record["note"],
+                            record["amount"],
+                        )
+                        for record in json.loads(path.read_text(encoding="utf-8"))
+                    ]
+                )
             note = input("请输入您要删除的账单的备注\n")
             ledger.delete_record(note)
             Path("ledger.json").write_text(
-                json.dumps(ledger.list_all(), ensure_ascii=False), encoding="utf-8"
+                json.dumps(
+                    [
+                        {
+                            "date": record.date,
+                            "category": record.category,
+                            "amount": record.amount,
+                            "note": record.note,
+                        }
+                        for record in ledger.list_all()
+                    ],
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
             )
             return
         except json.decoder.JSONDecodeError:

@@ -13,18 +13,18 @@ class Record:
 
 class Ledger:
     """账本类"""
- 
-    def __init__(self, ledger: list[Record] = None):
+
+    def __init__(self, ledger: list[Record] = None) -> None:
         if ledger:
             self.ledger = ledger[:]
         else:
             self.ledger = []
 
-    def add_record(self, record):
+    def add_record(self, record: Record) -> None:
         """记一笔账单"""
         self.ledger.append(record)
 
-    def delete_record(self, note):
+    def delete_record(self, note: str) -> None:
         """删一笔账单"""
         about_to_delete_list = []
         for record in self.list_all():
@@ -47,11 +47,11 @@ class Ledger:
             else:
                 self.list_all().remove(about_to_delete_list[del_index - 1])
 
-    def list_all(self):
+    def list_all(self) -> list[Record]:
         """返回全部的账单"""
         return self.ledger
 
-    def view_summary(self, date):
+    def view_summary(self, date: str) -> int:
         """返回对应date的合计支出"""
         sum = 0
         for record in self.list_all():
