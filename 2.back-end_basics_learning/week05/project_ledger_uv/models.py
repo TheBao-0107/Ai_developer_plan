@@ -14,7 +14,7 @@ class Record:
 class Ledger:
     """账本类"""
 
-    def __init__(self, ledger: list[Record] = None) -> None:
+    def __init__(self, ledger: list[Record] | None = None) -> None:
         if ledger:
             self.ledger = ledger[:]
         else:
