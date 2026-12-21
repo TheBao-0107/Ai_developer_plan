@@ -7,11 +7,9 @@ from dataclasses import dataclass
 class Capture:
     """相机数据类"""
 
-    time_list: list[int]
-
     def __enter__(self):
         print("进入试拍")
-        return self
+        return []
 
     def __exit__(self, exc_type, exc, tb):
         if not exc:
@@ -22,10 +20,10 @@ class Capture:
 
 try:
     for time_cost in ["24", "超时"]:
-        with Capture([]) as f:
+        with Capture() as f:
             print(f"执行 {time_cost}")
-            f.time_list.append(int(time_cost))
-            print(f.time_list)
+            f.append(int(time_cost))
+            print(f)
 except ValueError:
     print("外层捕获 ValueError")
 finally:

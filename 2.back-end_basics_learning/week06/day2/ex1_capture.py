@@ -7,19 +7,17 @@ from dataclasses import dataclass
 class Capture:
     """相机数据类"""
 
-    time_list: list[int]
-
     def __enter__(self):
         print("进入试拍")
-        return self
+        return []
 
     def __exit__(self, exc_type, exc, tb):
         print("退出试拍")
 
 
-with Capture([]) as f:
-    f.time_list.append(18)
-    f.time_list.append(40)
-    print(f"执行 {f.time_list}")
+with Capture() as f:
+    f.append(18)
+    f.append(40)
+    print(f"执行 {f}")
 
-print(f"共 {len(f.time_list)} 帧")
+print(f"共 {len(f)} 帧")
