@@ -11,7 +11,7 @@ def print_title(url_lis: list[str]):
             # test = "<head><title>  周末书单 | 城西店  </title></head> \n <body><h1>本周推荐</h1></body>"
             # title = test.split("title>")[1][:-2].strip()
             html = client.get(url).text
-            title = html.split("title>")[1][:-2].strip()
+            title = html.split("<title>", 1)[1].split("</title>", 1)[0].strip()
             print(url)
             # print(title)
             # 如果要整理成单行打印，可以用下面的方式

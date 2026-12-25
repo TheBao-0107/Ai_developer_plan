@@ -54,6 +54,18 @@ print(html[:500])
 **我的记录**　运行命令和实际输出的版本号，以及锁文件里查到的版本号。
 
 ```text
+0.29.0（锁文件里查到的版本号也是0.29.0）
+<!DOCTYPE html>
+<!--[if lt IE 7]>      <html lang="en-us" class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+<!--[if IE 7]>         <html lang="en-us" class="no-js lt-ie9 lt-ie8"> <![endif]-->
+<!--[if IE 8]>         <html lang="en-us" class="no-js lt-ie9"> <![endif]-->
+<!--[if gt IE 8]><!--> <html lang="en-us" class="no-js"> <!--<![endif]-->
+    <head>
+        <title>
+    All products | Books to Scrape - Sandbox
+</title>
+
+        <meta http-equiv="content-type" content="text/html; charset=UTF-8" /
 
 ```
 
@@ -81,8 +93,8 @@ Travel | Books to Scrape - Sandbox
 
 **必做验收**
 
-- [ ] 用 `httpx.Client` 的 `get` 请求分类页，从响应的 `.text` 里提取两个标题标记之间的文字，保留竖线和后面的站名。
-- [ ] 运行 `uv run python sync_titles.py`，能看到第一组网址与完整标题。真实标题中间有换行，按文字内容核对，空白和排版可以不同。
+- [x] 用 `httpx.Client` 的 `get` 请求分类页，从响应的 `.text` 里提取两个标题标记之间的文字，保留竖线和后面的站名。
+- [x] 运行 `uv run python sync_titles.py`，能看到第一组网址与完整标题。真实标题中间有换行，按文字内容核对，空白和排版可以不同。
 
 <details><summary>不知道从哪里下手时，先试一个相机日志的例子</summary>
 
@@ -98,19 +110,19 @@ Travel | Books to Scrape - Sandbox
 
 题目使用 [Books to Scrape](https://books.toscrape.com/) 的十个静态分类页。下表的序号对应 [urls.txt](../project_web_titles/urls.txt) 的行号，直接使用清单即可。若按行读文件，留意行尾的换行符。
 
-| 序号 | 网页 | 序号 | 网页 |
-|---|---|---|---|
-| 1 | [旅行](https://books.toscrape.com/catalogue/category/books/travel_2/index.html) | 6 | [音乐](https://books.toscrape.com/catalogue/category/books/music_14/index.html) |
-| 2 | [推理](https://books.toscrape.com/catalogue/category/books/mystery_3/index.html) | 7 | [奇幻](https://books.toscrape.com/catalogue/category/books/fantasy_19/index.html) |
-| 3 | [经典](https://books.toscrape.com/catalogue/category/books/classics_6/index.html) | 8 | [科学](https://books.toscrape.com/catalogue/category/books/science_22/index.html) |
-| 4 | [哲学](https://books.toscrape.com/catalogue/category/books/philosophy_7/index.html) | 9 | [诗歌](https://books.toscrape.com/catalogue/category/books/poetry_23/index.html) |
-| 5 | [小说](https://books.toscrape.com/catalogue/category/books/fiction_10/index.html) | 10 | [历史](https://books.toscrape.com/catalogue/category/books/history_32/index.html) |
+| 序号  | 网页                                                                                | 序号  | 网页                                                                              |
+| --- | --------------------------------------------------------------------------------- | --- | ------------------------------------------------------------------------------- |
+| 1   | [旅行](https://books.toscrape.com/catalogue/category/books/travel_2/index.html)     | 6   | [音乐](https://books.toscrape.com/catalogue/category/books/music_14/index.html)   |
+| 2   | [推理](https://books.toscrape.com/catalogue/category/books/mystery_3/index.html)    | 7   | [奇幻](https://books.toscrape.com/catalogue/category/books/fantasy_19/index.html) |
+| 3   | [经典](https://books.toscrape.com/catalogue/category/books/classics_6/index.html)   | 8   | [科学](https://books.toscrape.com/catalogue/category/books/science_22/index.html) |
+| 4   | [哲学](https://books.toscrape.com/catalogue/category/books/philosophy_7/index.html) | 9   | [诗歌](https://books.toscrape.com/catalogue/category/books/poetry_23/index.html)  |
+| 5   | [小说](https://books.toscrape.com/catalogue/category/books/fiction_10/index.html)   | 10  | [历史](https://books.toscrape.com/catalogue/category/books/history_32/index.html) |
 
 **必做验收**
 
-- [ ] 在同一个 `with httpx.Client()` 代码块中，用一个同步客户端按清单顺序逐页请求。正式运行时每个地址请求一次，包括第一个书签。
-- [ ] 用字符串方法从各页实际返回的源码取标题。输出十组网址与标题，顺序与清单相同。可以逐组打印，也可以收集后统一打印。
-- [ ] 对照下方抽查第 1、6、10 组，再任选中间一组，打开对应网页核对浏览器标签页上的标题。
+- [x] 在同一个 `with httpx.Client()` 代码块中，用一个同步客户端按清单顺序逐页请求。正式运行时每个地址请求一次，包括第一个书签。
+- [x] 用字符串方法从各页实际返回的源码取标题。输出十组网址与标题，顺序与清单相同。可以逐组打印，也可以收集后统一打印。
+- [x] 对照下方抽查第 1、6、10 组，再任选中间一组，打开对应网页核对浏览器标签页上的标题。
 
 **示例输出节选**　只列三组用于定位，分隔方式自定。
 
@@ -145,22 +157,41 @@ History | Books to Scrape - Sandbox
 **我的运行记录**
 
 ```text
-
+https://books.toscrape.com/catalogue/category/books/travel_2/index.html
+Travel | Books to Scrape - Sandbox
+https://books.toscrape.com/catalogue/category/books/mystery_3/index.html
+Mystery | Books to Scrape - Sandbox
+https://books.toscrape.com/catalogue/category/books/classics_6/index.html
+Classics | Books to Scrape - Sandbox
+https://books.toscrape.com/catalogue/category/books/philosophy_7/index.html
+Philosophy | Books to Scrape - Sandbox
+https://books.toscrape.com/catalogue/category/books/fiction_10/index.html
+Fiction | Books to Scrape - Sandbox
+https://books.toscrape.com/catalogue/category/books/music_14/index.html
+Music | Books to Scrape - Sandbox
+https://books.toscrape.com/catalogue/category/books/fantasy_19/index.html
+Fantasy | Books to Scrape - Sandbox
+https://books.toscrape.com/catalogue/category/books/science_22/index.html
+Science | Books to Scrape - Sandbox
+https://books.toscrape.com/catalogue/category/books/poetry_23/index.html
+Poetry | Books to Scrape - Sandbox
+https://books.toscrape.com/catalogue/category/books/history_32/index.html
+History | Books to Scrape - Sandbox
+同步获取 10 页共用 3.3397499000420794 秒
 ```
 
 ## 三、今日小结（10 分钟，自己填）
 
 1. 假设第一个请求要等 2 秒才收到响应，第二个请求最早什么时候能发出？结合你脚本里的某一行解释。
 
-   **我的答案：**
+   **我的答案：**那至少要等两秒，因为要等一个请求响应并走到打印语句才能到第二个请求去。因为我的for循环是要一个一个执行的。
 
 2. 换一台装好 Python 和 uv 的电脑，拿到项目但没有 `.venv`。运行脚本时，uv 从哪个文件知道要装 HTTPX，从哪个文件查到锁定版本，会把依赖安装到哪里？
 
-   **我的答案：**
-
-- 实际用时：　分钟
-- 今天学会了：
-- 还不太懂的：
-- 遇到的报错及原因：
+   **我的答案：从pytproject.toml知道要装HTTPX，从uv.lock查到锁定版本，会把依赖安装到.venv里**
+- 实际用时：90 分钟
+- 今天学会了：无
+- 还不太懂的：无
+- 遇到的报错及原因：响应超时。
 
 完成后用 `git status` 核对改动，保留项目配置和锁文件，`.venv` 留在本机。自己完成 `git add`、`git commit`、`git push`，再对我说 **「批改 W6D6」**。
