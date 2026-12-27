@@ -7,6 +7,17 @@
 ### 拓展和优化
 如果您是开发者，您可以关注models.py文件，来为账本类型拓展新的方法或优化现有的方法。
 ## 运行
-从仓库的根目录进入到project_ledger_uv目录下后：
-1：使用uv run python ledger.py去启动程序，你会读写project_ledger_uv下的ledger.json文件
-2：使用uv run pytest -q test_ledger.py命令去测试程序，你会读写project_ledger_uv下的test_data.json文件
+
+准备 Python 3.14 和 uv。从仓库根目录进入项目，先运行测试，再启动菜单。
+
+```powershell
+cd 2.back-end_basics_learning/week05/project_ledger_uv
+uv run --locked pytest -q test_ledger.py
+uv run --locked python ledger.py
+```
+
+- **自动测试**　[5 个用例](test_ledger.py)检查新增、删除、删除不存在的备注、有记录月份和空月份的合计。测试只读取 `test_data.json`，在内存里增删。预期显示 `5 passed`。
+- **只读演示**　使用仓库里的示例 `ledger.json`，选 `3` 查看四笔明细，再选 `4` 输入 `2026-12`，合计为 22 元。选 `5` 退出。测试样例与菜单账本的数据各自独立。
+- **重启验证**　[三次启动的记录](../day7/review.md)单独检查了同名车票的选择、删除和持久化。这部分由人工验证。
+
+菜单增删会改写当前工作目录的 `ledger.json`。仓库已跟踪这份示例账本，试写请用项目副本，勿录入个人账目。
