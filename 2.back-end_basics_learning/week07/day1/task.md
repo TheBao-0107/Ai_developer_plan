@@ -39,7 +39,7 @@ wsl -l -v
 ```text
 PS C:\WINDOWS\system32> wsl -l -v
   NAME      STATE           VERSION
-* Ubuntu    Running         22
+* Ubuntu    Running         2
 ```
 
 如果下载或重启占满了准备时间，先记下停在哪一步。有报错就贴最后一行，等环境就绪后再继续。

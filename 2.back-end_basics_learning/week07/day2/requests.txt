@@ -1,0 +1,6 @@
+0.000 开始 Travel
+0.023 开始 Mystery
+0.025 开始 Fiction
+0.681 收到 Travel
+0.816 收到 Fiction
+1.116 收到 Mystery
